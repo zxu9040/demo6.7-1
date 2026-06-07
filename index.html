@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI导购助手</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="AI导购助手">
+          <span class="brand-mark"></span>
+          <span>AI导购助手</span>
+        </a>
+        <div class="top-actions">
+          <button class="ghost-btn" id="undoButton" type="button" disabled>撤回上一步</button>
+          <button class="ghost-btn" id="historyButton" type="button">历史</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="hero-copy">
+            <p class="kicker">STYLE CHECK · BUDGET SMART</p>
+            <h1 id="pageTitle">今天穿什么，AI先帮你试一轮</h1>
+            <p class="subtitle">输入预算、场景和风格偏好，帮你筛出更适合你的选择。</p>
+          </div>
+
+          <section class="ask-panel" aria-label="导购输入">
+            <div class="input-wrap">
+              <textarea
+                id="demandInput"
+                rows="3"
+                placeholder="比如：800以内，想买一双适合上课和日常通勤的百搭球鞋"
+              ></textarea>
+              <button class="send-btn" id="generateButton" type="button">帮我选</button>
+            </div>
+            <p class="input-hint" id="inputHint" role="status" aria-live="polite"></p>
+
+            <div class="quick-area" aria-label="快捷问题">
+              <button class="quick-chip" type="button">800以内，有没有适合上课穿的百搭球鞋？</button>
+              <button class="quick-chip" type="button">第一次买潮牌卫衣，怎么选不踩雷？</button>
+              <button class="quick-chip" type="button">送男朋友生日礼物，预算1000左右选什么？</button>
+              <button class="quick-chip" type="button">帮我对比两双鞋，哪双更适合日常？</button>
+            </div>
+
+            <div class="tag-grid" id="coreTags"></div>
+
+            <details class="more-box" id="morePreferences">
+              <summary>更多偏好</summary>
+              <div class="tag-grid compact" id="extraTags"></div>
+            </details>
+          </section>
+        </section>
+
+        <section class="change-bar hidden" id="changeBar" aria-live="polite">
+          <span>你的需求变了，要重新筛一版吗？</span>
+          <div class="change-actions">
+            <button class="dark-btn" id="replaceButton" type="button">替换当前推荐</button>
+            <button class="light-btn" id="appendButton" type="button">在原方案上加几个</button>
+            <button class="text-btn" id="keepButton" type="button">暂不调整</button>
+          </div>
+        </section>
+
+        <section class="loading-card hidden" id="loadingCard" aria-live="polite">
+          <span class="loader"></span>
+          <p id="loadingText">正在帮你筛掉不适合的选项...</p>
+        </section>
+
+        <section class="results hidden" id="results" aria-label="推荐结果">
+          <div class="result-head">
+            <div>
+              <p class="section-label">这轮先看这几个</p>
+              <h2 id="resultConclusion">更推荐你先看第一套。</h2>
+            </div>
+            <button class="ghost-btn" id="regenerateButton" type="button">重新生成</button>
+          </div>
+
+          <div class="recommendation-grid" id="recommendationGrid"></div>
+
+          <div class="compare-panel">
+            <div class="section-title-row">
+              <p class="section-label">轻量对比</p>
+              <span>不用纠结太久，看差异就行</span>
+            </div>
+            <div class="compare-table-wrap">
+              <table class="compare-table" id="compareTable"></table>
+            </div>
+            <p class="compare-verdict" id="compareVerdict">想稳一点选 A；想更有风格选 B；预算优先选 C。</p>
+          </div>
+
+          <div class="follow-panel">
+            <p class="section-label">还想怎么调</p>
+            <div class="follow-actions" id="followActions">
+              <button type="button" data-follow="cheap">更便宜一点</button>
+              <button type="button" data-follow="student">更适合学生党</button>
+              <button type="button" data-follow="quiet">更低调一点</button>
+              <button type="button" data-follow="street">更有潮流感</button>
+              <button type="button" data-follow="outfit">生成整套穿搭</button>
+              <button type="button" data-follow="more">再加几个选择</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="drawer" id="detailDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="单品详情">
+        <button class="icon-btn drawer-close" type="button" data-close-drawer aria-label="关闭">×</button>
+        <div id="detailContent"></div>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="historyDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-history></div>
+      <div class="drawer-panel history-panel" role="dialog" aria-modal="true" aria-label="历史">
+        <button class="icon-btn drawer-close" type="button" data-close-history aria-label="关闭">×</button>
+        <div class="drawer-heading">
+          <p class="section-label">历史</p>
+          <h2>之前问过的</h2>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </aside>
+
+    <div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
